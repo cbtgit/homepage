@@ -168,15 +168,7 @@ body.drawer-open {
 }
 
 .hero-line-accent {
-  background-clip: text;
-  background-image: linear-gradient(135deg, #7a90a8 0%, #627892 34%, #4a607a 68%, #344a63 100%);
-  color: transparent;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-}
-
-.hero-line-dark {
-  color: var(--text-primary);
+  color: #7a90a8;
 }
 
 .eyebrow {
