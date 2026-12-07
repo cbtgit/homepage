@@ -1,134 +1,161 @@
+---
+import TechUsed from "./TechUsed.astro";
+---
+
 <section class="resume-section">
-  <h2>Career and projects</h2>
   <div class="resume-entry">
     <div class="resume-entry-header">
-      <div class="resume-company">Per Aarsleff A/S, <span>Freelance</span></div>
-      <div class="resume-meta">
-        May 2025 - August 2026, Part-time, Aarhus, Denmark
+      <div class="resume-company">
+        Mindworking A/S, <span>Senior Frontend Developer</span>
       </div>
+      <div class="resume-meta">08/2017 – 08/2022, Aarhus, Denmark</div>
     </div>
     <p>
-      I was brought on for a second stint to make changes and additions to the
-      previous project I did for Per Aarsleff in 2024 (see project history
-      below).
+      Built a real-estate SaaS platform that enabled brokers to manage property
+      sales, marketing, and case management end-to-end, growing from launch to
+      market leader in under three years.
     </p>
     <ul>
       <li>
-        Built a "copy from project" feature letting users search past projects
-        and selectively import pipes and operations
+        Built a document workflow center and editor for property-sale documents
+        and contracts, streamlining document preparation and handling across
+        sales cases
       </li>
-      <li>Rich text editor for inline comments in a datagrid</li>
       <li>
-        Enabled bulk actions across multiple pipes (assigning methods,
-        overwriting values, deleting), cutting repetitive manual work for large
-        projects
+        Connected buyer and seller inquiries to customer records and sales
+        workflows, enabling brokers to manage leads across multiple property
+        types in one place
       </li>
-      <li>Implemented TanStack DB for instant UI updates</li>
-      <li>Playwright end-to-end test suite covering all critical flows</li>
+      <li>
+        Created map-based direct-mail search and mail merge tools, enabling
+        brokers to target specific neighborhoods and run outreach directly from
+        the platform
+      </li>
+      <li>
+        Built a library of reusable React components, keeping the UI consistent
+        and speeding up feature delivery across the platform
+      </li>
     </ul>
-    <div class="tech-badges">
-      <span>Azure DevOps</span>
-      <span>GitHub Copilot</span>
-      <span>Fluent UI</span>
-      <span>Playwright</span>
-      <span>React</span>
-      <span>TanStack Query/TanStack DB</span>
-      <span>TypeScript</span>
-      <span>Vite</span>
-    </div>
-  </div><div class="resume-entry">
+    <TechUsed
+      items={[
+        "Android Studio",
+        "Codemagic CI/CD",
+        "CSS",
+        "Git/GitLab CI/CD",
+        "Google Maps API",
+        "GraphQL",
+        "HTML",
+        "JavaScript",
+        "Jira",
+        "Material UI",
+        "MobX",
+        "React",
+        "React Native",
+        "Relay",
+        "TypeScript",
+        "Xcode",
+      ]}
+    />
+  </div>
+  <div class="resume-entry">
     <div class="resume-entry-header">
       <div class="resume-company">
-        United Nations (UNOPS), <span>Contractor</span>
+        SOS International, <span>Frontend Developer</span>
       </div>
-      <div class="resume-meta">
-        April 2025 - November 2025, Part-time, Remote
-      </div>
+      <div class="resume-meta">03/2017 – 07/2017, Risskov, Denmark</div>
     </div>
     <p>
-      I was brought on for a second stint, making changes and additions to the UNOPS data website that I previously
-      developed in 2024 (see project history below).
+      Built a web app to find approved roadside-assistance providers for car
+      insurance customers.
     </p>
-    <p>The task involved:</p>
-    <ul>
-      <li>
-        Added a responsive mobile view of the site, letting users access content
-        on mobile devices
-      </li>
-      <li>Implementation of custom markers for map display</li>
-      <li>Implement a new page layout from UNOPS UX/UI design team</li>
-      <li>Implement UI filtering of data</li>
-      <li>Custom multi-level select component for filters</li>
-    </ul>
-    <div class="tech-badges">
-      <span>Confluence</span>
-      <span>Craft CMS</span>
-      <span>ECharts</span>
-      <span>Figma</span>
-      <span>Flowbite React</span>
-      <span>GitHub</span>
-      <span>GitHub Copilot</span>
-      <span>Jira</span>
-      <span>Mapbox</span>
-      <span>Playwright</span>
-      <span>React</span>
-      <span>Tailwind</span>
-      <span>TanStack Query</span>
-      <span>TanStack Router</span>
-      <span>TypeScript</span>
-      <span>Vite</span>
-    </div>
-  </div><div class="resume-entry">
+    <TechUsed
+      items={["CSS", "Git", "Google Maps API", "HTML", "JavaScript", "React"]}
+    />
+  </div>
+  <div class="resume-entry">
     <div class="resume-entry-header">
       <div class="resume-company">
-        United Nations (UNOPS), <span>Contractor</span>
+        Joblicate, <span>Senior Frontend Developer</span>
+      </div>
+      <div class="resume-meta">10/2016 – 03/2017, Aarhus, Denmark</div>
+    </div>
+    <p>
+      Built React registration and questionnaire setup modules for a mobile
+      video-based job application platform at a four-person startup, acquired by
+      a major Danish job board six months after I joined.
+    </p>
+    <TechUsed
+      items={["CSS", "Git", "HTML", "JavaScript", "React", "Redux", "Sass"]}
+    />
+  </div>
+  <div class="resume-entry">
+    <div class="resume-entry-header">
+      <div class="resume-company">
+        SYMFONI, <span>Senior Consultant</span>
+      </div>
+      <div class="resume-meta">05/2010 – 10/2016, Aarhus, Denmark</div>
+    </div>
+    <p>
+      Senior consultant at an IBM Business Partner, building full-stack Lotus
+      Domino and Sencha Ext JS web applications for clients.
+    </p>
+    <TechUsed
+      items={[
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "Lotus Domino",
+        "LotusScript",
+        "Sencha Ext JS",
+      ]}
+    />
+  </div>
+  <div class="resume-entry">
+    <div class="resume-entry-header">
+      <div class="resume-company">
+        ipsh!/The Marketing Arm, <span>Full-stack Developer</span>
+      </div>
+      <div class="resume-meta">02/2006 – 03/2009, San Francisco, USA</div>
+    </div>
+    <p>
+      Developed a mobile marketing campaign management platform, helping cut
+      down on manual effort for campaign setup and management. The platform was
+      used for various large marketing campaigns, including Pizza Hut's 2007
+      Super Bowl campaign.
+    </p>
+    <TechUsed
+      items={[
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "jQuery",
+        "Lotus Domino",
+        "LotusScript",
+      ]}
+    />
+  </div>
+  <div class="resume-entry">
+    <div class="resume-entry-header">
+      <div class="resume-company">
+        LN Pro ApS, <span>IBM Notes Domino Consultant</span>
       </div>
       <div class="resume-meta">
-        February 2024 - November 2024, Part-time, Remote
+        11/1998 – 02/2006, Risskov/San Francisco, USA
       </div>
     </div>
     <p>
-      The United Nations wanted a sub-site providing greater transparency for
-      the humanitarian projects the world
+      Developed full-stack web and Lotus Notes CRM and intranet applications for
+      clients.
     </p>
-    <p>This was a greenfield project and I was brought on to do:</p>
-    <ul>
-      <li>
-        The frontend architecture for the application that integrated with Craft
-        CMS and had to support dynamic content rendering
-      </li>
-      <li>API integration with Craft CMS</li>
-      <li>Accessibility implementation and compliance with WCAG standards</li>
-      <li>
-        Development of a React component library, that mapped to the design
-        system provided by the UNOPS UX/UI team
-      </li>
-      <li>
-        Using Mapbox for interactive map displays with features like custom
-        markers and clustering, and animations
-      </li>
-      <li>
-        Implement the design from the internal UI/UX design team at the UN
-      </li>
-    </ul>
-    <p>
-      The site can be seen at <a href="https://data.unops.org/"
-        >https://data.unops.org/</a
-      >.
-    </p>
-    <div class="tech-badges">
-      <span>Craft CMS</span>
-      <span>Figma</span>
-      <span>GitHub</span>
-      <span>Confluence</span>
-      <span>Jira</span>
-      <span>Mapbox</span>
-      <span>Playwright</span>
-      <span>React</span>
-      <span>TanStack Query</span>
-      <span>Tailwind</span>
-      <span>TypeScript</span>
-      <span>Vite</span>
-    </div>
+    <TechUsed
+      items={[
+        "CSS",
+        "HTML",
+        "JavaScript",
+        "Lotus Domino",
+        "Lotus Notes",
+        "LotusScript",
+      ]}
+    />
   </div>
 </section>

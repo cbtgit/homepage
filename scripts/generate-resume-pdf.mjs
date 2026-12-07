@@ -78,7 +78,7 @@ try {
     path: OUTPUT_PATH,
     format: 'A4',
     printBackground: true,
-    margin: { top: '0.5in', bottom: '0.5in', left: '0.3in', right: '0.3in' },
+    margin: { top: '0.4in', bottom: '0.3in', left: '0.3in', right: '0.3in' },
   });
   log('PDF written to dist');
 } catch (error) {
