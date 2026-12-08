@@ -1,0 +1,380 @@
+/* Breakpoints (media queries can't use custom properties): 1024px layout, 720px compact */
+@layer reset, base, layout, components, pages, utilities, print;
+
+:root {
+  --text-primary: #191c1d;
+  --text-strong: #34373d;
+  --text-secondary: #45464d;
+  --text-muted: #6d6e74;
+  --text-inverse: #ffffff;
+  --text-inverse-muted: rgba(240, 246, 255, 0.9);
+  --text-accent-display: #5e748c;
+
+  --surface-page: #f8f9fa;
+  --surface-card: #ffffff;
+  --surface-footer: #f3f4f5;
+  --surface-portrait: #ece6df;
+  --surface-featured: #081a2b;
+  --surface-overlay: rgba(8, 26, 43, 0.72);
+  --surface-work-unops: linear-gradient(160deg, oklab(24.6% -0.015 -0.04), oklab(29.7% -0.018 -0.045));
+  --surface-work-aarsleff: linear-gradient(160deg, oklab(30.7% -0.022 -0.047), oklab(35.9% -0.027 -0.058));
+
+  --border-subtle: #e1e3e4;
+  --border-divider: rgba(25, 28, 29, 0.14);
+  --border-divider-subtle: rgba(25, 28, 29, 0.12);
+  --border-divider-strong: rgba(25, 28, 29, 0.24);
+  --border-overlay: rgba(255, 255, 255, 0.14);
+  --border-work-unops: #1f3346;
+  --border-work-aarsleff: #28425b;
+  --border-portrait: rgba(0, 0, 0, 0.08);
+
+  --shadow-project: 0 24px 64px rgba(6, 16, 29, 0.22);
+
+  --action-primary: #00668a;
+  --action-primary-hover: #00516e;
+  --action-secondary: #191c1d;
+  --action-secondary-hover: #34373d;
+  --accent-icon: #55b7cf;
+  --focus-ring: var(--action-primary);
+  --focus-ring-inverse: #6dd3ec;
+  --status-success: #116b3c;
+  --status-error: #b42318;
+
+  --radius-tile: 6px;
+  --radius-control: 10px;
+  --radius-card-compact: 14px;
+  --radius-card: 20px;
+  --radius-project: 24px;
+  --radius-pill: 999px;
+
+  --shape-portrait: polygon(50% 0%, 90% 20%, 100% 60%, 75% 100%, 25% 100%, 0% 60%, 10% 20%);
+
+  --font-size-display: 3.375rem;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-9: 36px;
+  --space-10: 40px;
+  --space-11: 44px;
+  --space-12: 48px;
+  --space-13: 52px;
+  --space-15: 60px;
+  --space-16: 64px;
+  --space-18: 72px;
+
+  --container-max: 1312px;
+  --container-gutter: 128px;
+  --section-gap-desktop: var(--space-18);
+  --section-gap-mobile: var(--space-10);
+}
+
+@media (width <= 1024px) {
+  :root {
+    --container-gutter: var(--space-12);
+  }
+}
+
+@layer reset {
+  html {
+    box-sizing: border-box;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: inherit;
+  }
+
+  html,
+  body {
+    margin: 0;
+    inline-size: 100%;
+    min-block-size: 100%;
+  }
+}
+
+@layer base {
+  body {
+    background: var(--surface-page);
+    color: var(--text-primary);
+    font-family: 'Hanken Grotesk', sans-serif;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :where(a:any-link, button, input, textarea, [tabindex='0']):focus-visible {
+    outline: 3px solid var(--focus-ring);
+    outline-offset: 3px;
+  }
+}
+
+@layer layout {
+  .page-container {
+    inline-size: min(var(--container-max), 100% - var(--container-gutter));
+    margin-inline: auto;
+  }
+
+  .site-header {
+    background: var(--surface-page);
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 20;
+  }
+
+  .desktop-nav-wrap {
+    align-items: center;
+    display: flex;
+    justify-content: space-between;
+    min-block-size: 109px;
+  }
+
+  .desktop-nav {
+    align-items: flex-end;
+    display: flex;
+    min-block-size: 48px;
+    position: relative;
+  }
+
+  .nav-list {
+    align-items: flex-end;
+    display: flex;
+    gap: var(--space-7);
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    position: relative;
+  }
+
+  .nav-item {
+    position: relative;
+  }
+
+  .nav-link {
+    color: var(--text-primary);
+    display: inline-flex;
+    font-size: 1rem;
+    padding-block: var(--space-2) var(--space-3);
+    position: relative;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .nav-link:hover,
+  .nav-link.is-active {
+    color: var(--action-primary);
+  }
+
+  .nav-indicator {
+    background: var(--action-primary);
+    border-radius: 999px;
+    display: block;
+    block-size: 3px;
+    inset-block-end: 0;
+    inset-inline-start: 0;
+    pointer-events: none;
+    position: absolute;
+    visibility: hidden;
+  }
+
+  .nav-indicator[data-ready] {
+    transition: transform 220ms ease, width 220ms ease;
+    visibility: visible;
+  }
+
+  .site-footer {
+    background: var(--surface-footer);
+    padding-block: var(--space-6) var(--space-18);
+  }
+
+  .footer-layout {
+    column-gap: var(--space-16);
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+  }
+
+  .footer-identity h2 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    line-height: 1.1;
+    margin: 0 0 var(--space-4);
+  }
+
+  .footer-identity p {
+    color: var(--text-secondary);
+    font-size: 1.125rem;
+    line-height: 1.55;
+    margin: 0 0 var(--space-6);
+    max-inline-size: 640px;
+  }
+
+  .footer-links-wrap {
+    display: flex;
+    gap: var(--space-13);
+    justify-self: start;
+  }
+
+  .footer-links-wrap h3 {
+    --eyebrow-gap: var(--space-4);
+    --eyebrow-tracking: 0.12em;
+    --eyebrow-weight: 700;
+  }
+
+  .footer-links-wrap ul {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .footer-links-wrap li {
+    margin-block-end: var(--space-2);
+  }
+
+  .footer-links-wrap a {
+    color: var(--text-primary);
+    font-size: 1rem;
+    text-decoration: none;
+    transition: color 180ms ease;
+  }
+
+  .footer-links-wrap a:hover {
+    color: var(--action-primary);
+  }
+
+  @media (width <= 1024px) {
+    .site-footer {
+      padding-block: 0 var(--space-15);
+    }
+
+    .footer-layout {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-4);
+    }
+
+    .footer-identity p {
+      margin-block-end: 0;
+    }
+
+    .footer-links-wrap {
+      justify-content: space-between;
+      justify-self: stretch;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .nav-indicator {
+      background: LinkText;
+      forced-color-adjust: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-link,
+    .nav-indicator[data-ready],
+    .footer-links-wrap a {
+      transition: none;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    background: var(--surface-card);
+    border: 1px solid var(--border-subtle);
+    border-radius: var(--radius-card);
+  }
+
+  /* Variants override the custom properties instead of redeclaring the label styles */
+  .eyebrow {
+    color: var(--eyebrow-color, var(--text-muted));
+    font-size: 0.6875rem;
+    font-weight: var(--eyebrow-weight, 600);
+    letter-spacing: var(--eyebrow-tracking, 0.16em);
+    line-height: var(--eyebrow-line-height, normal);
+    margin: 0 0 var(--eyebrow-gap, var(--space-3));
+    text-transform: uppercase;
+  }
+
+  .eyebrow-compact {
+    --eyebrow-line-height: 1.27;
+    --eyebrow-tracking: 0.02em;
+    --eyebrow-weight: 800;
+  }
+
+  .display-heading {
+    font-weight: 900;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+    margin: 0;
+    text-transform: uppercase;
+  }
+
+  .cta {
+    background: var(--action-primary);
+    border-radius: var(--radius-control);
+    color: var(--text-inverse);
+    display: inline-block;
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1;
+    padding: var(--space-4) var(--space-6);
+    text-decoration: none;
+    transition: background-color 180ms ease;
+  }
+
+  .cta:hover {
+    background: var(--action-primary-hover);
+  }
+
+  .cta-dark {
+    background: var(--action-secondary);
+  }
+
+  .cta-dark:hover {
+    background: var(--action-secondary-hover);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta {
+      transition: none;
+    }
+  }
+}
+
+/* Above pages/components so component display values can't override visibility */
+@layer utilities {
+  @media (width > 1024px) {
+    .mobile-only {
+      display: none;
+    }
+  }
+
+  @media (width <= 1024px) {
+    .desktop-only {
+      display: none;
+    }
+  }
+}
+
+@layer print {
+  @media print {
+    .site-header,
+    .site-footer {
+      display: none;
+    }
+  }
+}
