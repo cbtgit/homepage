@@ -99,6 +99,12 @@
     padding-block-start: var(--space-6);
   }
 
+  /* Career sections split for page breaks; space them like .resume-entry */
+  .resume-section-continued {
+    margin-block-start: var(--space-4);
+    padding-block-start: var(--space-4);
+  }
+
   .resume-section-education {
     margin-block-end: var(--space-8);
     padding-block-end: var(--space-2);
@@ -437,6 +443,11 @@
       padding-block-start: 14px;
     }
 
+    .resume-section-continued {
+      margin-block-start: 10px;
+      padding-block-start: 10px;
+    }
+
     .resume-section-education {
       margin-block-end: 0;
       padding-block-end: 0;
@@ -473,10 +484,20 @@
       margin-block-end: 2px;
     }
 
+    /* This layer outranks pages, so restate the screen resets these print rules would override */
+    .resume-entry ul ul {
+      margin-block-end: 0;
+    }
+
     .resume-entry {
       break-inside: auto;
       margin-block-start: 10px;
       padding-block-start: 10px;
+    }
+
+    .resume-entry:first-of-type {
+      margin-block-start: 0;
+      padding-block-start: 0;
     }
 
     .resume-entry-header {
@@ -485,11 +506,15 @@
     }
 
     .resume-section .tech-used {
-      margin-block-start: 4px;
+      margin-block: 4px 0;
     }
 
     .toolbox-category {
       padding-block-end: 14px;
+    }
+
+    .toolbox-category:last-child {
+      padding-block-end: 0;
     }
 
     .toolbox-category-header {
