@@ -51,7 +51,7 @@ const { eyebrow, title, description, facts, logo, liveUrl } = Astro.props;
   <dl class="case-study-facts">
     {facts.map((fact) => (
       <div class="case-study-fact">
-        <dt>{fact.label}</dt>
+        <dt class="eyebrow">{fact.label}</dt>
         <dd>{fact.value}</dd>
       </div>
     ))}

@@ -30,9 +30,6 @@ const gallerySizes = '(max-width: 1024px) calc(100vw - 48px), (max-width: 1440px
   {views.length > 1 && (
     <>
       <div class="case-study-gallery-controls">
-        <button class="case-study-gallery-arrow" type="button" data-gallery-previous aria-label="Previous product view">
-          Previous
-        </button>
         <div class="case-study-gallery-tabs" role="tablist" aria-label="Product views">
           {views.map((view, index) => (
             <button
@@ -49,9 +46,14 @@ const gallerySizes = '(max-width: 1024px) calc(100vw - 48px), (max-width: 1440px
             </button>
           ))}
         </div>
-        <button class="case-study-gallery-arrow" type="button" data-gallery-next aria-label="Next product view">
-          Next
-        </button>
+        <div class="case-study-gallery-nav">
+          <button class="case-study-gallery-arrow" type="button" data-gallery-previous aria-label="Previous product view">
+            Previous
+          </button>
+          <button class="case-study-gallery-arrow" type="button" data-gallery-next aria-label="Next product view">
+            Next
+          </button>
+        </div>
       </div>
 
       <p class="case-study-gallery-status" aria-live="polite" aria-atomic="true" data-gallery-status>
@@ -63,7 +65,7 @@ const gallerySizes = '(max-width: 1024px) calc(100vw - 48px), (max-width: 1440px
   <div class="case-study-gallery-panels">
     {views.map((view, index) => (
       <figure
-        class="case-study-gallery-panel"
+        class="case-study-gallery-panel card"
         id={`product-view-panel-${index}`}
         role={views.length > 1 ? 'tabpanel' : undefined}
         aria-labelledby={views.length > 1 ? `product-view-tab-${index}` : undefined}
@@ -100,7 +102,7 @@ const gallerySizes = '(max-width: 1024px) calc(100vw - 48px), (max-width: 1440px
       </div>
       <div class="case-study-mobile-gallery" aria-label="Mobile product views">
         {mobileViews.map((view) => (
-          <figure class="case-study-mobile-shot">
+          <figure class="case-study-mobile-shot card">
             <Picture
               src={view.image}
               alt={view.alt}
