@@ -3,7 +3,6 @@ import LandingFooter from '../components/landing/LandingFooter.astro';
 import LandingHeader from '../components/landing/LandingHeader.astro';
 import Layout from '../layouts/Layout.astro';
 import '../styles/contact.css';
-import '../styles/landing.css';
 ---
 
 <Layout
@@ -15,7 +14,7 @@ import '../styles/landing.css';
     <section class="contact-section page-container" aria-labelledby="contact-title">
       <div class="contact-intro">
         <p class="eyebrow">Get in touch</p>
-        <h1 id="contact-title">Let&apos;s discuss your next frontend project.</h1>
+        <h1 id="contact-title" class="display-heading">Let&apos;s discuss your next frontend project.</h1>
         <p>
           Tell me a little about what you are building, and I&apos;ll get back to
           you as soon as possible.
@@ -23,7 +22,7 @@ import '../styles/landing.css';
       </div>
 
       <form
-        class="contact-form"
+        class="contact-form card"
         action="https://formspree.io/f/xpparbvq"
         method="POST"
         data-contact-form
@@ -43,7 +42,7 @@ import '../styles/landing.css';
           <input id="phone" name="phone" type="tel" autocomplete="tel" />
         </div>
 
-        <div class="form-field form-field-message">
+        <div class="form-field">
           <label for="message">Message</label>
           <textarea id="message" name="message" rows="7" required></textarea>
         </div>

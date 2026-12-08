@@ -3,7 +3,7 @@ import { navItems, socialItems } from './content';
 ---
 
 <footer class="site-footer">
-  <div class="desktop-only footer-desktop page-container">
+  <div class="footer-layout page-container">
     <section class="footer-identity">
       <h2>C. Bloch Thomsen</h2>
       <p>
@@ -13,7 +13,7 @@ import { navItems, socialItems } from './content';
 
     <div class="footer-links-wrap">
       <section>
-        <h3>Navigation</h3>
+        <h3 class="eyebrow">Navigation</h3>
         <ul>
           {navItems.map((item) => (
             <li><a href={item.href}>{item.label}</a></li>
@@ -22,34 +22,7 @@ import { navItems, socialItems } from './content';
       </section>
 
       <section>
-        <h3>Connect</h3>
-        <ul>
-          {socialItems.filter((item) => item.label !== 'GitHub').map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
-          ))}
-        </ul>
-      </section>
-    </div>
-  </div>
-
-  <div class="mobile-only footer-mobile">
-    <h2>C. Bloch Thomsen</h2>
-    <p>
-      Quality work and dependable delivery
-    </p>
-
-    <div class="footer-links-wrap">
-      <section>
-        <h3>Navigation</h3>
-        <ul>
-          {navItems.map((item) => (
-            <li><a href={item.href}>{item.label}</a></li>
-          ))}
-        </ul>
-      </section>
-
-      <section>
-        <h3>Connect</h3>
+        <h3 class="eyebrow">Connect</h3>
         <ul>
           {socialItems.filter((item) => item.label !== 'GitHub').map((item) => (
             <li><a href={item.href}>{item.label}</a></li>
